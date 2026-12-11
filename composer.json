@@ -32,7 +32,9 @@
             "/.local",
             "/.tmp",
             "/AGENTS.md",
-            "/tests"
+            "/tests",
+            "/vendor",
+            "/composer.lock"
         ]
     },
     "config": {
