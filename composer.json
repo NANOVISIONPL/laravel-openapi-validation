@@ -1,0 +1,44 @@
+{
+    "name": "nanovisionpl/laravel-openapi-validation",
+    "description": "OpenAPI request and response validation for Laravel and Lumen.",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": "^8.1",
+        "illuminate/console": "^10.0 || ^11.0 || ^12.0 || ^13.0",
+        "illuminate/filesystem": "^10.0 || ^11.0 || ^12.0 || ^13.0",
+        "illuminate/http": "^10.0 || ^11.0 || ^12.0 || ^13.0",
+        "illuminate/support": "^10.0 || ^11.0 || ^12.0 || ^13.0",
+        "league/openapi-psr7-validator": "^0.22",
+        "nyholm/psr7": "^1.8",
+        "psr/http-message": "^1.1 || ^2.0",
+        "symfony/http-foundation": "^6.4 || ^7.0 || ^8.0",
+        "symfony/psr-http-message-bridge": "^6.4 || ^7.0 || ^8.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Nanovision\\OpenApiValidation\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Nanovision\\OpenApiValidation\\OpenApiValidationServiceProvider"
+            ]
+        }
+    },
+    "archive": {
+        "exclude": [
+            "/.local",
+            "/.tmp",
+            "/AGENTS.md",
+            "/tests"
+        ]
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "scripts": {
+        "test": "@php tests/contract.php"
+    }
+}

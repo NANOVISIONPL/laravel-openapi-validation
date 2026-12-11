@@ -1,0 +1,52 @@
+openapi: 3.0.0
+info:
+  title: Records
+  version: 1.0.0
+paths:
+  /records:
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [items]
+              properties:
+                items:
+                  $ref: '#/components/schemas/Records'
+      responses:
+        '200':
+          $ref: '#/components/responses/Accepted'
+  /list:
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Records'
+      responses:
+        '200':
+          $ref: '#/components/responses/Accepted'
+components:
+  responses:
+    Accepted:
+      description: Accepted
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [accepted]
+            properties:
+              accepted:
+                type: integer
+  schemas:
+    Records:
+      type: array
+      items:
+        type: object
+        required: [number]
+        properties:
+          number:
+            type: integer
